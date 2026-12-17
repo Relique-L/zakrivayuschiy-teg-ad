@@ -13,4 +13,250 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  padding-block: 100px;
+  font: 18px/1.17 var(--body-font, sans-serif);
+  font-variation-settings: "wght" var(--body-weight, 400);
+  background-color: #ddd;
+  background-image:
+    repeating-linear-gradient(90deg, #d3d3d3 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(#d3d3d3 0 2px, transparent 2px 4px),
+    linear-gradient(#e7e7e7, #1a1a1a);
+  background-attachment: fixed;
+}
+
+.header,
+main {
+  inline-size: min(100%, var(--content-width, 700px));
+  margin-inline: auto;
+}
+
+.header,
+.card,
+.button,
+dialog {
+  border: 2px solid currentColor;
+  background-color: white;
+}
+
+.header {
+  padding-block: clamp(120px, 10vw, 128px);
+  text-align: center;
+  font-family: var(--pixel-font, monospace);
+  text-transform: uppercase;
+  margin-block-end: 100px;
+}
+
+.logo {
+  font-size: clamp(42px, 6vw, 65px);
+}
+
+h1 {
+  margin-block-start: 20px;
+  font-size: clamp(14px, 2vw, 23px);
+}
+
+main {
+  display: grid;
+  gap: 50px;
+}
+
+.card-title {
+  padding: 4px 10px;
+  font-size: 18px;
+  font-variation-settings: "wght" var(--heading-weight, 700);
+}
+
+.picture {
+  position: relative;
+  border-block: 2px solid;
+}
+
+.illustration {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.warm {
+  filter: sepia(0.75);
+}
+
+.muted {
+  filter: grayscale(0.85);
+}
+
+.bright {
+  filter: brightness(1.35);
+}
+
+.vivid {
+  filter: saturate(2);
+}
+
+.shift {
+  filter: hue-rotate(95deg);
+}
+
+.soft {
+  filter: contrast(0.75);
+}
+
+.night {
+  filter: hue-rotate(205deg) brightness(0.8);
+}
+
+.label {
+  position: absolute;
+  inset: 25px 25px auto auto;
+  font: 14px var(--pixel-font, monospace);
+  mix-blend-mode: hard-light;
+  opacity: 0.7;
+  text-shadow:
+    1px 1px var(--stroke),
+    -1px -1px var(--stroke);
+}
+
+@supports ((-webkit-text-stroke: 1px white) or (text-stroke: 1px white)) {
+  .label {
+    -webkit-text-stroke: 1px var(--stroke);
+    paint-order: stroke fill;
+    text-shadow: none;
+  }
+}
+
+.copy {
+  display: grid;
+  padding: 25px;
+  gap: 25px;
+}
+
+.actions {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 5px;
+}
+
+.button,
+.card__icon-button {
+  cursor: pointer;
+}
+
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  padding: 0;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.card__icon-button:focus-visible {
+  border-color: black;
+  outline: none;
+}
+
+.like-icon {
+  inline-size: 39px;
+  block-size: 36px;
+}
+
+.button {
+  isolation: isolate;
+  position: relative;
+  padding: 9px 12px;
+  font: 14px/1 var(--pixel-font, monospace);
+  transition: box-shadow 0.3s;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: black;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px black;
+  outline: none;
+}
+
+.button__text,
+.button .disk {
+  position: relative;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  min-inline-size: 130px;
+}
+
+.save {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  gap: 8px;
+}
+
+.disk {
+  inline-size: 21px;
+  block-size: 21px;
+}
+
+dialog {
+  inline-size: min(353px, calc(100% - 34px));
+  padding: 30px;
+  font: 14px/1.5 var(--pixel-font, monospace);
+  text-transform: uppercase;
+}
+
+dialog[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+dialog .disk {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+dialog form {
+  grid-column: 1 / -1;
+}
+
+dialog .button {
+  inline-size: 100%;
+  text-transform: uppercase;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+
+@media (width <= 375px) {
+  .save {
+    flex-direction: column;
+  }
+
+  .save .disk {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .label {
+    inset-inline-end: 12px;
+  }
 }

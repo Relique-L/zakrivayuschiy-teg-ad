@@ -9,3 +9,78 @@
 ✦ button__text — для обозначения текстового элемента внутри кнопки
 
 */
+
+.contour {
+  fill: var(--contour-color, black);
+  transition: fill 0.1s linear;
+}
+
+.main-body,
+.core {
+  fill: white;
+}
+
+.main-body {
+  transition: fill 0.3s linear;
+}
+
+.core {
+  transition: fill 0.3s linear 0.03s;
+}
+
+.sparks {
+  opacity: 0;
+  fill: var(--heart-color, red);
+}
+
+.card__icon-button:hover .core,
+.card__icon-button:hover .main-body {
+  fill: var(--contour-color);
+}
+
+.card__icon-button:hover .core {
+  transition-delay: 0s;
+}
+
+.card__icon-button:hover .main-body {
+  transition-delay: 0.05s;
+}
+
+.card__icon-button:active .core,
+.card__icon-button:active .main-body,
+.card__icon-button .is-liked :is(.core, .contour, .main-body) {
+  fill: var(--heart-color);
+}
+
+.is-liked .contour {
+  transition-delay: 0.06s;
+}
+
+.is-liked .heart {
+  transform-origin: center;
+  animation: beat 0.3s ease-in 0.1s;
+}
+
+.is-liked .sparks {
+  animation: sparkle 0.3s ease-in 0.3s;
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sparkle {
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

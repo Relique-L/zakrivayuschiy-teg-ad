@@ -1,1 +1,12 @@
 /* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+
+:root {
+  --body-font: Inter, Arial, sans-serif;
+  --pixel-font: PressStart2P, monospace;
+  --body-weight: 400;
+  --heading-weight: 700;
+  --content-width: clamp(375px, 70vw, 700px);
+  --stroke: #fff;
+  --heart-color: #ff0000;
+  --contour-color: #000;
+}
